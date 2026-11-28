@@ -1,25 +1,28 @@
 <?php
-
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $adminPassword = env('SWEET7_ADMIN_PASSWORD');
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        if (empty($adminPassword)) {
+            throw new \RuntimeException(
+                'Please set SWEET7_ADMIN_PASSWORD in your .env file.'
+            );
+        }
+
+        User::updateOrCreate(
+            ['email' => 'admin@sweet7.com'],
+            [
+                'name' => 'Sweet7 Administrator',
+                'password' => $adminPassword,
+                'role' => 'admin',
+            ]
+        );
     }
 }

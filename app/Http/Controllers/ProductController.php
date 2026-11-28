@@ -9,8 +9,8 @@ use Illuminate\Http\Request;
 class ProductController extends Controller
 {
     /**
-     * Display a listing of products.
-     * Admin and User can view products.
+     * Display all products.
+     * Admin and regular users can view products.
      */
     public function index()
     {
@@ -18,8 +18,8 @@ class ProductController extends Controller
     }
 
     /**
-     * Store a newly created product.
-     * Only Admin can create products.
+     * Store a new product.
+     * Only admins can add products.
      */
     public function store(Request $request)
     {
@@ -34,6 +34,7 @@ class ProductController extends Controller
             'product_description' => 'required|string',
             'product_image' => 'nullable|string',
             'product_price' => 'required|numeric|min:0',
+            'category' => 'required|string|max:255',
             'seller_id' => 'required|integer',
         ]);
 
@@ -44,7 +45,7 @@ class ProductController extends Controller
 
     /**
      * Display a specific product.
-     * Admin and User can view product details.
+     * Admin and regular users can view product details.
      */
     public function show(string $id)
     {
@@ -54,8 +55,8 @@ class ProductController extends Controller
     }
 
     /**
-     * Update a product.
-     * Only Admin can update products.
+     * Update an existing product.
+     * Only admins can update products.
      */
     public function update(Request $request, string $id)
     {
@@ -72,6 +73,7 @@ class ProductController extends Controller
             'product_description' => 'sometimes|string',
             'product_image' => 'nullable|string',
             'product_price' => 'sometimes|numeric|min:0',
+            'category' => 'sometimes|string|max:255',
             'seller_id' => 'sometimes|integer',
         ]);
 
@@ -82,7 +84,7 @@ class ProductController extends Controller
 
     /**
      * Delete a product.
-     * Only Admin can delete products.
+     * Only admins can delete products.
      */
     public function destroy(string $id)
     {
