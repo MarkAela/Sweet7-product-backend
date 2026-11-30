@@ -9,6 +9,7 @@ use App\Http\Controllers\CartItemController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\AddressController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\UserController;
 
 // ==========================================
 // PUBLIC ROUTES
@@ -49,6 +50,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/products/{product}', [ProductController::class, 'update']);
     Route::patch('/products/{product}', [ProductController::class, 'update']);
     Route::delete('/products/{product}', [ProductController::class, 'destroy']);
+    // Customer Management (Admin only)
+Route::get('/users', [UserController::class, 'index']);
 
     // Cart
     Route::apiResource('cart', CartItemController::class);
